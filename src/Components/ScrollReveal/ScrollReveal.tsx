@@ -25,9 +25,15 @@ type RevealStyle = CSSProperties & {
 type RevealState = 'idle' | 'ready' | 'in'
 
 const REVEAL_RATIO = 0.1
+const REVEAL_ZONE_BOTTOM_INSET_RATIO = 0.06
 
 function getScrollRoot(node: Element): Element | null {
   return node.closest('main')
+}
+
+function getRevealThreshold(targetHeight: number, revealZoneHeight: number): number {
+  if (targetHeight <= revealZoneHeight) return REVEAL_RATIO
+  return (REVEAL_RATIO * revealZoneHeight) / targetHeight
 }
 
 function getInitialRevealState(): RevealState {
@@ -57,11 +63,13 @@ export function ScrollReveal({
     const target = node
     const root = getScrollRoot(target)
     const rootHeight = root?.clientHeight ?? document.documentElement.clientHeight
+    const bottomInset = rootHeight * REVEAL_ZONE_BOTTOM_INSET_RATIO
+    const threshold = getRevealThreshold(target.offsetHeight, rootHeight - bottomInset)
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry) return
-        const visible = entry.isIntersecting && entry.intersectionRatio >= REVEAL_RATIO
+        const visible = entry.isIntersecting && entry.intersectionRatio >= threshold
         const above = entry.rootBounds && entry.boundingClientRect.bottom <= entry.rootBounds.top
         if (!visible && (respectClipping || !above)) return
         observer.disconnect()
@@ -69,8 +77,8 @@ export function ScrollReveal({
       },
       {
         root,
-        threshold: REVEAL_RATIO,
-        rootMargin: `0px 0px -${rootHeight * 0.06}px 0px`,
+        threshold,
+        rootMargin: `0px 0px -${bottomInset}px 0px`,
       },
     )
 

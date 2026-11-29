@@ -53,7 +53,7 @@ function Opening({ brand, children }: { brand?: Brand; children: ReactNode }) {
 
   return (
     <>
-      <div inert={opening || undefined}>{children}</div>
+      <div className={styles.content} inert={opening || undefined}>{children}</div>
       {opening && brand && createPortal(
         <div className={styles.overlay} data-ready={ready} style={{
           '--intro-fade': `${FADE_MS}ms`,
