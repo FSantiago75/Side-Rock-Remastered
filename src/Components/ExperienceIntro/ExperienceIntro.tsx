@@ -64,13 +64,10 @@ function Opening({ brand, children }: { brand?: Brand; children: ReactNode }) {
           '--intro-page-delay': `${FADE_MS + HOLD_MS + ZOOM_MS}ms`,
         } as CSSProperties}
           onAnimationEnd={(event) => { if (event.target === event.currentTarget) setOpening(false) }}
-          role="dialog" aria-modal="true" aria-label={`Abertura ${brand.name}`}>
+          role="status" aria-label={`Abertura ${brand.name}`}>
           <img className={styles.logo} src={brand.logo} alt="" onLoad={(event) => {
             void event.currentTarget.decode().then(() => setDecoded(true)).catch(() => setOpening(false))
           }} onError={() => setOpening(false)} />
-          <button className={styles.skip} type="button" autoFocus onClick={() => setOpening(false)}>
-            Pular abertura
-          </button>
         </div>, document.body,
       )}
     </>

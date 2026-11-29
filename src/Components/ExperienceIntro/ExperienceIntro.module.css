@@ -34,26 +34,6 @@
     approach var(--intro-zoom) var(--intro-zoom-delay) cubic-bezier(0.45, 0, 0.55, 1) forwards;
 }
 
-.skip {
-  position: absolute;
-  right: max(1.25rem, env(safe-area-inset-right));
-  bottom: max(1.25rem, env(safe-area-inset-bottom));
-  padding: 0.75rem 1rem;
-  border: 1px solid #ffffff30;
-  border-radius: 0.25rem;
-  background: #000;
-  color: #b9b9b9;
-  font: inherit;
-  font-size: 0.75rem;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.skip:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 4px;
-}
-
 @keyframes signature {
   from { opacity: 0; }
   to { opacity: var(--intro-opacity, 0.25); }
