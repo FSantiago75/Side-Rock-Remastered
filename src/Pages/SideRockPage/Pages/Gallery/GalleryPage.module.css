@@ -180,3 +180,15 @@
     margin: 1rem 0 1.25rem;
   }
 }
+
+/* Fade the album surfaces as well as the photos when the page mounts. */
+@media (prefers-reduced-motion: no-preference) {
+  .folders {
+    animation: albumsArrival 750ms 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes albumsArrival {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

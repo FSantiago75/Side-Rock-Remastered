@@ -1,0 +1,74 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: 3rem 1.5rem 5rem;
+  background: #000;
+}
+
+.overlay[data-ready='true'] {
+  animation: curtain var(--intro-page-fade) var(--intro-page-delay) cubic-bezier(0.4, 0, 0.6, 1) both;
+}
+
+.logo {
+  display: block;
+  width: min(78vw, 65svh, 540px);
+  height: min(78vw, 65svh, 540px);
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0;
+  object-fit: contain;
+  object-position: center;
+  opacity: 0;
+  transform: translateZ(0) scale(1);
+  will-change: transform, opacity;
+}
+
+.overlay[data-ready='true'] .logo {
+  animation:
+    signature var(--intro-fade) cubic-bezier(0.45, 0, 0.55, 1) both,
+    approach var(--intro-zoom) var(--intro-zoom-delay) cubic-bezier(0.45, 0, 0.55, 1) forwards;
+}
+
+.skip {
+  position: absolute;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  padding: 0.75rem 1rem;
+  border: 1px solid #ffffff30;
+  border-radius: 0.25rem;
+  background: #000;
+  color: #b9b9b9;
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.skip:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+@keyframes signature {
+  from { opacity: 0; }
+  to { opacity: var(--intro-opacity, 0.25); }
+}
+
+@keyframes approach {
+  from { opacity: var(--intro-opacity, 0.25); transform: translateZ(0) scale(1); }
+  to { opacity: 0; transform: translateZ(0) scale(6); }
+}
+
+@keyframes curtain {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay, .logo { animation: none; }
+}

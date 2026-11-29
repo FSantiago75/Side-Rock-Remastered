@@ -3,6 +3,7 @@ import { lazy, Suspense } from 'react'
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { RouteFallback } from './Components/RouteFallback/RouteFallback'
 import { RouteFavicon } from './Components/RouteFavicon/RouteFavicon'
+import { ExperienceIntro } from './Components/ExperienceIntro/ExperienceIntro'
 import { sideRockSectionLoaders } from './Pages/SideRockPage/sectionLoaders'
 import {
   SIDE_ROCK_BASE_PATH,
@@ -61,6 +62,7 @@ function App() {
   return (
     <BrowserRouter>
       <RouteFavicon />
+      <ExperienceIntro>
       <Suspense fallback={<RouteFallback />}>
         <Routes>
           <Route path={EXPERIENCE_ROUTES.catalog} element={<HomePage />} />
@@ -108,6 +110,7 @@ function App() {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
+      </ExperienceIntro>
     </BrowserRouter>
   )
 }
