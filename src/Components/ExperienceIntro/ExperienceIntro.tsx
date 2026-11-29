@@ -6,8 +6,8 @@ import sideRockLogo from '../../assets/general/sideRockIntro.png'
 import ozzbornLogo from '../../assets/ozzborn/branding/ozzbornIntro.png'
 import styles from './ExperienceIntro.module.css'
 
-const FADE_MS = 850
-const HOLD_MS = 200
+const FADE_MS = 1200
+const HOLD_MS = 0
 const ZOOM_MS = 850
 const PAGE_FADE_MS = 750
 const INTRO_MS = FADE_MS + HOLD_MS + ZOOM_MS + PAGE_FADE_MS
