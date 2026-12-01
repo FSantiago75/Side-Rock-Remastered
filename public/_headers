@@ -1,0 +1,26 @@
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/side-rock
+  Cache-Control: public, max-age=0, must-revalidate
+
+/side-rock/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/ozzborn
+  Cache-Control: public, max-age=0, must-revalidate
+
+/ozzborn/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/ozzborns
+  Cache-Control: public, max-age=0, must-revalidate
+
+/ozzborns/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/sharing/*
+  Cache-Control: public, max-age=0, must-revalidate

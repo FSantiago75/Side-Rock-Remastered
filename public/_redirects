@@ -1,0 +1,6 @@
+/side-rock /sharing/sideRock 200
+/ozzborn /sharing/ozzborn 200
+/ozzborns /sharing/ozzborn 200
+/side-rock/* /sharing/sideRock 200
+/ozzborn/* /sharing/ozzborn 200
+/ozzborns/* /sharing/ozzborn 200
