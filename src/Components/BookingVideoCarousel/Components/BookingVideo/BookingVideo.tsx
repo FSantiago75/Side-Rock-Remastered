@@ -1,5 +1,6 @@
 import type { SyntheticEvent } from 'react'
 import { VideoSlideTransition } from '../VideoSlideTransition/VideoSlideTransition'
+import { useBookingVideoSource } from './useBookingVideoSource'
 import styles from '../../BookingVideoCarousel.module.css'
 
 type BookingVideoProps = {
@@ -29,10 +30,13 @@ export function BookingVideo({
   transition,
   onTransitionEnd,
 }: BookingVideoProps) {
+  const { videoRef, failed } = useBookingVideoSource(src)
+
   return (
     <article className={styles.videoCard}>
       <div className={styles.videoFrame}>
         <video
+          ref={videoRef}
           controls={showControls}
           playsInline
           preload="metadata"
@@ -43,9 +47,8 @@ export function BookingVideo({
           onPlay={onPlay}
           onPause={onPause}
           onEnded={onEnded}
-        >
-          <source src={src} type="video/mp4" />
-        </video>
+        />
+        {failed && <p className={styles.videoError} role="alert">Não foi possível carregar o vídeo. Atualize a página para tentar novamente.</p>}
         {transition && poster ? (
           <VideoSlideTransition
             {...transition}

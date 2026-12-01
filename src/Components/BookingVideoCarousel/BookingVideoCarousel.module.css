@@ -57,6 +57,19 @@
   color-scheme: dark;
 }
 
+.videoError {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  margin: 0;
+  padding: 1.5rem;
+  background: #080808e6;
+  color: #f1ede6;
+  font-size: 0.875rem;
+  text-align: center;
+}
+
 .videoCaption {
   display: flex;
   align-items: center;

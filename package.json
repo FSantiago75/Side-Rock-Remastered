@@ -4,6 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "videos:prepare": "node scripts/prepare-video-streams.mjs",
     "dev": "vite",
     "build": "tsc -b && vite build",
     "postbuild": "node scripts/check-pages-assets.mjs",
@@ -14,6 +15,7 @@
     "@daypicker/react": "^10.0.2",
     "@mdi/js": "^7.4.47",
     "@mdi/react": "^1.6.1",
+    "hls.js": "^1.7.4",
     "lucide-react": "^1.70.0",
     "radix-ui": "^1.4.3",
     "react": "^19.2.0",

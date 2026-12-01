@@ -1,4 +1,5 @@
 import { OZZBORN_QUICK_WHATSAPP_URL } from '../../../bookingContact'
+import { getVideoStreams } from '../../../../../config/videoStreams'
 
 type VideoCredit = {
   title: string
@@ -7,10 +8,7 @@ type VideoCredit = {
   order?: number
 }
 
-const videoFiles = import.meta.glob<string>(
-  '../../../../../assets/ozzborn/media/booking/*.mp4',
-  { eager: true, import: 'default' },
-)
+const videoFiles = getVideoStreams('ozzborn')
 const posters = import.meta.glob<string>(
   '../../../../../assets/ozzborn/media/booking/*.{webp,jpg,png}',
   { eager: true, import: 'default' },

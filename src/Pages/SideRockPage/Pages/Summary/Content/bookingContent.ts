@@ -1,11 +1,5 @@
 import { SIDE_ROCK_QUICK_WHATSAPP_URL } from '../../../bookingContact'
-import promotionalVideo from '../../../../../assets/sideRock/media/booking/promotionalVideo.web.mp4'
-import anniversaryVideo from '../../../../../assets/sideRock/media/booking/Participação Lenadro Dalle.mp4'
-import isThisLoveVideo from "../../../../../assets/sideRock/media/booking/Is This Love - Dinossauro's.mp4"
-import manInTheBoxVideo from '../../../../../assets/sideRock/media/booking/Man in the Box - Jump - atualizado.mp4'
-import sweetChildVideo from "../../../../../assets/sideRock/media/booking/Sweet Child'O Mine na Harley-Davidson.mp4"
-import welcomeToTheJungleVideo from '../../../../../assets/sideRock/media/booking/Welcome to The Jungle na Harley-Davidson.mp4'
-import dontCryVideo from "../../../../../assets/sideRock/media/booking/Don't Cry com Radiophonica.mp4"
+import { getVideoStream } from '../../../../../config/videoStreams'
 import promotionalPoster from '../../../../../assets/sideRock/media/booking/promotionalVideo-first-frame.webp'
 import anniversaryPoster from '../../../../../assets/sideRock/media/booking/Participação Lenadro Dalle.webp'
 import isThisLovePoster from "../../../../../assets/sideRock/media/booking/Is This Love - Dinossauro's.webp"
@@ -13,6 +7,14 @@ import manInTheBoxPoster from '../../../../../assets/sideRock/media/booking/Man 
 import sweetChildPoster from "../../../../../assets/sideRock/media/booking/Sweet Child'O Mine na Harley-Davidson.webp"
 import welcomeToTheJunglePoster from '../../../../../assets/sideRock/media/booking/Welcome to The Jungle na Harley-Davidson.webp'
 import dontCryPoster from "../../../../../assets/sideRock/media/booking/Don't Cry com Radiophonica.webp"
+
+const promotionalVideo = getVideoStream('sideRock/media/booking/promotionalVideo.web.mp4')
+const anniversaryVideo = getVideoStream('sideRock/media/booking/Participação Lenadro Dalle.mp4')
+const isThisLoveVideo = getVideoStream("sideRock/media/booking/Is This Love - Dinossauro's.mp4")
+const manInTheBoxVideo = getVideoStream('sideRock/media/booking/Man in the Box - Jump - atualizado.mp4')
+const sweetChildVideo = getVideoStream("sideRock/media/booking/Sweet Child'O Mine na Harley-Davidson.mp4")
+const welcomeToTheJungleVideo = getVideoStream('sideRock/media/booking/Welcome to The Jungle na Harley-Davidson.mp4')
+const dontCryVideo = getVideoStream("sideRock/media/booking/Don't Cry com Radiophonica.mp4")
 
 export const SIDE_ROCK_BOOKING = {
   manager: 'Vanessa',
